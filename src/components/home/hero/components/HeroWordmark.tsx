@@ -10,7 +10,7 @@ export default function HeroWordmark() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-[7%] select-none px-2 sm:px-4"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 select-none px-2 sm:px-4"
     >
       <Image
         src="/images/hero/Derméa.png"
