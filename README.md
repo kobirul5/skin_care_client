@@ -1,39 +1,28 @@
-# Care Guide
+# Skin Care
 
 <p align="center">
-  <strong>A modern digital platform for business support, creative work, and technology services.</strong>
+  <strong>A modern web application for Skin Care built with Next.js, React, and TypeScript.</strong>
 </p>
 
-Care Guide is a polished, responsive business website built for a Bangladesh-based organization that combines back-office operations, web development, digital marketing, AI automation, and creative production.
-
-The project is built with the Next.js App Router, React, and TypeScript, with a component-based landing page and reusable sections for company information, services, projects, team members, testimonials, articles, and contact conversion.
+Skin Care (`skin_care_client`) is a Next.js App Router frontend project built with React 19, TypeScript, Tailwind CSS 4, Motion, and Lucide icons.
 
 ---
 
 ## Highlights
 
-- Responsive landing page for desktop, tablet, and mobile
-- Fixed floating navigation with smooth anchor links
-- Dedicated sections for company, projects, services, approach, awards, team, culture, testimonials, journal, and contact
-- Mobile-friendly navigation drawer
-- Custom 404 page and Coming Soon experience
-- Optimized local image assets and Next.js image support
-- Unsplash image support for externally hosted visual content
-- Motion effects and Lucide icon components
-- SEO metadata and branded favicon configuration
-- Strict TypeScript and ESLint setup
+- Built with the Next.js 16 App Router, React 19, and strict TypeScript
+- Utility-first styling with Tailwind CSS 4 and Turbopack
+- Reusable shared navigation component (`src/components/shared/navbar/`)
+- Custom 404 and Coming Soon experience (`src/components/not-found/`)
+- Motion animations and Lucide React icons
+- Configured for local assets in `public/` and remote images from `images.unsplash.com`
+- ESLint setup with `eslint-config-next`
 
 ## Pages and Routes
 
 | Route | Description |
 |---|---|
-| `/` | Main Care Guide landing page |
-| `/#about` | Company overview |
-| `/#projects` | Featured work and projects |
-| `/#services` | Available business and technology services |
-| `/#team` | Team and company culture |
-| `/#journal` | Articles and journal content |
-| `/#contact` | Contact section |
+| `/` | Home page |
 | `/coming-soon` | Coming Soon and waitlist-style experience |
 | Any unmatched route | Custom 404 not-found page |
 
@@ -52,22 +41,23 @@ The project is built with the Next.js App Router, React, and TypeScript, with a 
 ## Project Structure
 
 ```text
-care_guide_client/
+skin_care_client/
 ├── public/
-│   ├── about/                 # About section assets
-│   ├── home/                  # Projects, hero, journal, and award assets
-│   └── logo/                  # Brand logo assets
+│   ├── hero/                  # Hero image assets
+│   ├── logo/                  # Brand logo assets
+│   ├── favicon.ico
+│   └── favicon.png
 ├── src/
 │   ├── app/
+│   │   ├── coming-soon/
+│   │   │   └── page.tsx       # Coming Soon page
+│   │   ├── globals.css        # Global styles and Tailwind CSS import
 │   │   ├── layout.tsx         # Root layout and metadata
-│   │   ├── page.tsx           # Home page
 │   │   ├── not-found.tsx      # Custom 404 route
-│   │   └── coming-soon/
-│   │       └── page.tsx       # Coming Soon page
+│   │   └── page.tsx           # Home page
 │   └── components/
-│       ├── landing/           # Landing page sections and content
 │       ├── not-found/         # 404 and Coming Soon components
-│       └── shared/            # Shared navigation components
+│       └── shared/            # Shared UI components (navbar, etc.)
 ├── bun.lock                   # Reproducible Bun dependencies
 ├── next.config.ts             # Next.js, image, and Turbopack configuration
 ├── package.json               # Dependencies and project scripts
@@ -85,8 +75,8 @@ care_guide_client/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/kobirul5/care_guide_client.git
-cd care_guide_client
+git clone https://github.com/kobirul5/skin_care_client.git
+cd skin_care_client
 ```
 
 ### Install Dependencies
@@ -153,38 +143,36 @@ npm run start
 
 ## Image Configuration
 
-The project uses a combination of local assets in `public/` and remote Unsplash images.
+The project uses local assets in `public/` and supports remote Unsplash images.
 
 - Place new local assets in the appropriate folder under `public/`
-- Reference local assets as root-relative paths, such as `/home/projects/1.png`
-- The Next.js configuration permits remote images from `images.unsplash.com`
-- Add other external image hosts to `next.config.ts` when using Next.js `Image`
+- Reference local assets using root-relative paths (e.g., `/logo/logo.png`)
+- `next.config.ts` permits remote images from `images.unsplash.com`
+- Add any additional external image hosts to `next.config.ts` when using Next.js `Image`
 
 ## Development Guidelines
 
-- Follow the existing section-based structure under `src/components/landing/`
-- Keep reusable UI in `src/components/shared/`
-- Keep page composition thin and place section markup in components
-- Use the `@/*` alias for imports from `src/`
-- Preserve the existing responsive and visual design patterns
-- Run linting and a production build before submitting changes
+- Keep reusable UI components in `src/components/shared/`
+- Keep page files in `src/app/` thin and compose UI from components
+- Use the `@/*` path alias for imports from `src/`
+- Run linting and a production build before committing changes
 
 ## Deployment
 
-The project can be deployed on Vercel or any platform that supports Next.js 16.
+The project can be deployed on Vercel or any platform supporting Next.js 16.
 
 For Vercel deployment:
 
 1. Import the GitHub repository
 2. Keep the root directory set to the repository root
 3. Use the standard Next.js build configuration
-4. Deploy the main or production branch
+4. Deploy the `main` branch
 
 No environment variables are currently required for the default setup.
 
 ## Contributing
 
-1. Create a feature branch from the main branch
+1. Create a feature branch from `main`
 2. Make focused, well-documented changes
 3. Run `bun run lint`
 4. Run `bun run build`

@@ -1,63 +1,63 @@
 "use client";
 
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 
 interface NavbarActionsProps {
-  onToggleMobileMenu?: () => void;
-  isMobileMenuOpen?: boolean;
+  isDarkSurface: boolean;
+  isMobileMenuOpen: boolean;
+  onToggleMobileMenu: () => void;
+  bagCount?: number;
 }
 
 export default function NavbarActions({
-  onToggleMobileMenu,
+  isDarkSurface,
   isMobileMenuOpen,
+  onToggleMobileMenu,
+  bagCount = 0,
 }: NavbarActionsProps) {
-  return (
-    <div className="flex items-center gap-2.5">
-      {/* Search / Icon Button */}
-      <button
-        type="button"
-        aria-label="Search"
-        className="flex size-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 hover:scale-105 active:scale-95"
-      >
-        <Search className="size-4 text-white" />
-      </button>
+  const linkTone = isDarkSurface
+    ? "text-[#fdf2ea]/85 hover:text-white"
+    : "text-[#5b2108] hover:text-[#2b1810]";
 
-      {/* Primary CTA Button */}
+  const pillTone = isDarkSurface
+    ? "border-white/20 bg-white/10 text-white hover:bg-white/20"
+    : "border-[#672306]/20 bg-[#672306]/5 text-[#5b2108] hover:bg-[#672306]/10";
+
+  return (
+    <div className="flex items-center gap-3 sm:gap-5">
       <Link
-        href="/coming-soon"
-        className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#c0f339] px-5 py-2.5 text-xs font-semibold tracking-wide text-neutral-950 transition-all duration-200 hover:bg-[#b0e828] hover:shadow-[0_0_20px_rgba(192,243,57,0.45)] active:scale-95"
+        href="/#products"
+        aria-label="Browse products"
+        className={`hidden items-center gap-1.5 text-xs font-medium tracking-wide transition-colors sm:inline-flex ${linkTone}`}
       >
-        Contact Us
+        <Search className="size-3.5" />
+        <span>Search</span>
       </Link>
 
-      {/* Mobile Menu Button */}
-      {onToggleMobileMenu && (
-        <button
-          type="button"
-          onClick={onToggleMobileMenu}
-          aria-label="Toggle Menu"
-          className="flex size-10 md:hidden items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20"
-        >
-          <div className="flex flex-col gap-1 items-center justify-center w-4">
-            <span
-              className={`h-0.5 w-full bg-white transition-all duration-300 ${
-                isMobileMenuOpen ? "rotate-45 translate-y-1.5" : ""
-              }`}
-            />
-            <span
-              className={`h-0.5 w-full bg-white transition-all duration-300 ${
-                isMobileMenuOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`h-0.5 w-full bg-white transition-all duration-300 ${
-                isMobileMenuOpen ? "-rotate-45 -translate-y-1.5" : ""
-              }`}
-            />
-          </div>
-        </button>
-      )}
+      <Link
+        href="/coming-soon"
+        className={`hidden text-xs font-medium tracking-wide transition-colors md:inline-flex ${linkTone}`}
+      >
+        My Account
+      </Link>
+
+      <Link
+        href="/#products"
+        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all ${pillTone}`}
+      >
+        <ShoppingBag className="size-3.5" />
+        <span>Bag ({bagCount})</span>
+      </Link>
+
+      <button
+        type="button"
+        onClick={onToggleMobileMenu}
+        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+        className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors md:hidden ${pillTone}`}
+      >
+        {isMobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+      </button>
     </div>
   );
 }
