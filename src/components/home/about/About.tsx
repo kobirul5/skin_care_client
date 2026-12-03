@@ -1,55 +1,54 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import CurvedWaveLine from "./components/CurvedWaveLine";
 import FloatingPortrait from "./components/FloatingPortrait";
 import { MANIFESTO_CARDS } from "./data/manifestoCards";
 
 export default function About() {
+  const prefersReducedMotion = useReducedMotion();
   const [leftCard, centerCard, rightCard] = MANIFESTO_CARDS;
 
   return (
-    <section id="about" className="relative overflow-hidden bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* Upper Editorial Statement */}
+    <section
+      id="about"
+      className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-28"
+    >
+      {/* Curved Peach Line Spanning Section Width Behind Portraits */}
+      <CurvedWaveLine />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
+        {/* Top Centered Serif Typography */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-20 -mb-2 text-center sm:-mb-3"
         >
-          <h2 className="font-serif text-4xl font-normal uppercase leading-[1.02] tracking-tight text-[#4e1a04] sm:text-5xl lg:text-6xl">
+          <h2 className="font-gambarino text-[28px] font-normal uppercase leading-[0.96] tracking-tight text-[#5c1f06] sm:text-[38px] md:text-[46px] lg:text-[52px]">
             NO FILTER
             <br />
             NO GIMMICKS
           </h2>
         </motion.div>
 
-        {/* Wave Connector + Floating Editorial Portraits */}
-        <div className="relative my-10 flex items-center justify-center sm:my-14 sm:justify-between sm:px-6 lg:px-14">
-          <CurvedWaveLine />
-
-          <div className="sm:translate-y-12">
-            <FloatingPortrait card={leftCard} variant="left" />
-          </div>
-
+        {/* Floating Portrait Composition */}
+        <div className="relative flex items-center justify-center py-2 sm:py-4">
+          <FloatingPortrait card={leftCard} variant="left" />
           <FloatingPortrait card={centerCard} variant="center" />
-
-          <div className="sm:-translate-y-12">
-            <FloatingPortrait card={rightCard} variant="right" />
-          </div>
+          <FloatingPortrait card={rightCard} variant="right" />
         </div>
 
-        {/* Lower Editorial Statement */}
+        {/* Bottom Centered Serif Typography */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center"
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-20 -mt-2 text-center sm:-mt-3"
         >
-          <p className="font-serif text-4xl font-normal uppercase leading-[1.02] tracking-tight text-[#4e1a04] sm:text-5xl lg:text-6xl">
+          <p className="font-gambarino text-[28px] font-normal uppercase leading-[0.96] tracking-tight text-[#5c1f06] sm:text-[38px] md:text-[46px] lg:text-[52px]">
             JUST REAL
             <br />
             SKIN CONFIDENCE
