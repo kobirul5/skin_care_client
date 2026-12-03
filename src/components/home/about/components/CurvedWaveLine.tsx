@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { LUXURY_EASE } from "../animations/aboutMotion";
 
 export default function CurvedWaveLine() {
   const prefersReducedMotion = useReducedMotion();
@@ -18,10 +19,14 @@ export default function CurvedWaveLine() {
         stroke="#ffa77f"
         strokeWidth="2"
         strokeLinecap="round"
-        initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.4 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        pathLength={1}
+        strokeDasharray="1"
+        initial={
+          prefersReducedMotion ? false : { strokeDashoffset: 1, opacity: 0.35 }
+        }
+        whileInView={{ strokeDashoffset: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 2.1, delay: 0.18, ease: LUXURY_EASE }}
       />
     </svg>
   );
