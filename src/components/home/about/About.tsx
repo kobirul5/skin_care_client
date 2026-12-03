@@ -83,6 +83,9 @@ export default function About() {
         {/* Bottom Centered Serif Typography (Masked Reveal) */}
         <motion.div
           style={{ y: bottomTextY }}
+          initial={prefersReducedMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
           className="relative z-20 -mt-2 text-center will-change-transform sm:-mt-3"
         >
           <p className="font-gambarino text-[28px] font-normal uppercase leading-[0.96] tracking-tight text-[#5c1f06] sm:text-[38px] md:text-[46px] lg:text-[52px]">
@@ -93,9 +96,6 @@ export default function About() {
               >
                 <motion.span
                   variants={aboutBottomMaskReveal}
-                  initial={prefersReducedMotion ? false : "hidden"}
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.4 }}
                   custom={0.38 + index * 0.14}
                   className="block will-change-transform"
                 >
