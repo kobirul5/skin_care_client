@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   description:
     "Thoughtfully formulated minimalist skincare crafted for real skin, effortless daily rituals, and lasting confidence.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/favicon.png",
   },
 };
