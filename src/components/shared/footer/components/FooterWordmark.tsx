@@ -1,12 +1,18 @@
+import Image from "next/image";
+
 export default function FooterWordmark() {
   return (
     <div
       aria-hidden="true"
-      className="mt-10 select-none overflow-hidden pt-[0.14em] text-center leading-none"
+      className="mx-auto mt-10 w-full max-w-7xl select-none px-4 sm:px-8 lg:px-10"
     >
-      <span className="block font-gambarino text-[21.5vw] font-normal uppercase leading-[0.86] tracking-[-0.02em] text-[#f7b99b] sm:text-[18.5vw] lg:text-[16.8vw]">
-        DERMÉA
-      </span>
+      <Image
+        src="/images/footer/dermea.png"
+        alt="DERMÉA"
+        width={1383}
+        height={364}
+        className="h-auto w-full object-contain"
+      />
     </div>
   );
 }
