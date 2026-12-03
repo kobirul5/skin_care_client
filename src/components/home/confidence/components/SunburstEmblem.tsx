@@ -1,17 +1,22 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function SunburstEmblem() {
-  const rays = Array.from({ length: 16 }, (_, index) => index * 22.5);
+  const prefersReducedMotion = useReducedMotion();
+  const rays = Array.from({ length: 24 }, (_, index) => index * 15);
 
   return (
     <motion.svg
       aria-hidden="true"
       viewBox="0 0 100 100"
-      className="size-20 text-[#f5ae8b] sm:size-24"
-      animate={{ rotate: 360 }}
-      transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+      className="size-16 text-[#fdf2ea] sm:size-20"
+      animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+      transition={
+        prefersReducedMotion
+          ? undefined
+          : { duration: 45, repeat: Infinity, ease: "linear" }
+      }
     >
       <circle cx="50" cy="50" r="6" fill="currentColor" />
       {rays.map((angle, index) => (
@@ -22,7 +27,7 @@ export default function SunburstEmblem() {
           x2="50"
           y2="37"
           stroke="currentColor"
-          strokeWidth={index % 2 === 0 ? "2" : "1.2"}
+          strokeWidth={index % 2 === 0 ? "1.6" : "1.1"}
           strokeLinecap="round"
           transform={`rotate(${angle} 50 50)`}
         />

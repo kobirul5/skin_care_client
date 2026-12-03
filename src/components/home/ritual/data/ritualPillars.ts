@@ -1,57 +1,42 @@
-export interface RitualPillar {
+export interface RitualFloatingAsset {
   id: string;
-  step: string;
-  title: string;
-  description: string;
   image: string;
   alt: string;
   positionClass: string;
-  shapeClass: string;
+  wrapperClass: string;
+  isScalloped?: boolean;
 }
 
-export const RITUAL_PILLARS: RitualPillar[] = [
+export const RITUAL_FLOATING_ASSETS: RitualFloatingAsset[] = [
   {
-    id: "cleanse",
-    step: "01",
-    title: "Calm Prep",
-    description:
-      "Purifies oil and daily buildup without stripping moisture before or after shaving.",
+    id: "grooming",
     image: "/images/about/man-left.jpg",
-    alt: "Morning grooming preparation",
-    positionClass: "lg:top-10 lg:left-6",
-    shapeClass: "rounded-full",
+    alt: "Morning skincare application",
+    positionClass: "top-[6%] left-[3%] sm:top-[6%] sm:left-[9%] lg:left-[12%]",
+    wrapperClass: "w-14 sm:w-20 lg:w-24 aspect-[4/5] rounded-full overflow-hidden",
   },
   {
-    id: "balance",
-    step: "02",
-    title: "Minimalist Ritual",
-    description:
-      "Three deliberate steps engineered to fit effortlessly into any morning or night schedule.",
+    id: "flatlay",
     image: "/images/ritual/pillar-flatlay.jpg",
-    alt: "Minimalist skincare flatlay on stone tray",
-    positionClass: "lg:top-6 lg:right-8",
-    shapeClass: "rounded-2xl",
+    alt: "Minimalist skincare flatlay on stone",
+    positionClass: "top-[2%] right-[3%] sm:top-[4%] sm:right-[9%] lg:right-[12%]",
+    wrapperClass: "w-16 sm:w-24 lg:w-28 aspect-[4/3] rounded-md overflow-hidden",
   },
   {
-    id: "treat",
-    step: "03",
-    title: "Precision Actives",
-    description:
-      "Concentrated peptides and hyaluronic complexes sink cleanly on contact.",
+    id: "dropper",
     image: "/images/ritual/pillar-dropper.jpg",
-    alt: "Serum dropper releasing drop onto skin",
-    positionClass: "lg:bottom-12 lg:left-16",
-    shapeClass: "rounded-full",
+    alt: "Serum dropper skincare detail",
+    positionClass:
+      "top-[46%] left-[4%] sm:top-[42%] sm:left-[16%] lg:left-[21%]",
+    wrapperClass: "w-16 sm:w-22 lg:w-24 aspect-square overflow-hidden",
+    isScalloped: true,
   },
   {
-    id: "protect",
-    step: "04",
-    title: "Botanical Resilience",
-    description:
-      "Vitamin-rich citrus antioxidants shield skin against urban stress and dullness.",
+    id: "botanical",
     image: "/images/ritual/pillar-botanical.jpg",
-    alt: "Natural citrus slices and amber skincare bottle",
-    positionClass: "lg:bottom-10 lg:right-14",
-    shapeClass: "rounded-full",
+    alt: "Botanical citrus and amber serum bottle",
+    positionClass:
+      "bottom-[16%] right-[4%] sm:bottom-[18%] sm:right-[14%] lg:right-[18%]",
+    wrapperClass: "w-16 sm:w-22 lg:w-24 aspect-square rounded-full overflow-hidden",
   },
 ];

@@ -8,75 +8,71 @@ export default function Confidence() {
   return (
     <section
       id="confidence"
-      className="relative overflow-hidden bg-[#672306] text-white"
+      className="relative w-full overflow-hidden bg-[#612004] text-white"
     >
-      <div className="relative grid grid-cols-1 lg:grid-cols-3">
-        {/* Left Portrait */}
-        <div className="relative min-h-[360px] sm:min-h-[460px] lg:min-h-[540px]">
+      <div className="grid grid-cols-1 md:grid-cols-3">
+        {/* Left Panel: Close-Up Male Skincare Portrait */}
+        <div className="relative min-h-[380px] sm:min-h-[440px] md:min-h-[520px] lg:min-h-[600px]">
           <Image
             src="/images/confidence/left-model.jpg"
             alt="Man with hydrating skincare cream on cheeks"
             fill
-            sizes="(max-width: 1024px) 100vw, 33vw"
-            className="object-cover object-top"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/15 to-transparent"
+            sizes="(max-width: 768px) 100vw, 34vw"
+            className="object-cover object-[50%_20%]"
           />
         </div>
 
-        {/* Center Espresso Editorial Panel */}
-        <div className="relative flex min-h-[340px] flex-col items-center justify-between bg-[#672306] px-6 py-12 text-center sm:min-h-[420px] lg:min-h-[540px] lg:px-8 lg:py-16">
-          <div className="hidden lg:block lg:h-16" />
-
+        {/* Center Panel: Solid Deep Brown Editorial Content */}
+        <div className="relative z-10 flex min-h-[380px] flex-col justify-between bg-[#612004] px-6 py-10 text-left sm:min-h-[440px] sm:px-8 sm:py-12 md:min-h-[520px] lg:min-h-[600px] lg:px-10 lg:py-14">
+          {/* Upper Serif Heading (Straddles Seam Slightly on Desktop) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 md:-ml-20 md:pt-4 lg:-ml-28 lg:pt-6"
+          >
+            <h2 className="font-gambarino text-3xl font-normal uppercase leading-[1.06] tracking-wide text-white sm:text-4xl lg:text-[2.5rem]">
+              CONFIDENCE STARTS
+              <br />
+              WITH SKIN
+            </h2>
+          </motion.div>
+
+          {/* Centered Radial Sunburst Icon */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.88 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="my-auto"
+            className="my-8 self-center"
           >
             <SunburstEmblem />
           </motion.div>
 
+          {/* Bottom-Left Editorial Copy */}
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-xs text-xs leading-relaxed text-[#fdf2ea]/85"
+            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[235px] text-[11px] leading-relaxed text-[#fdf2ea]/90 sm:text-xs"
           >
-            True skin confidence starts with honest daily care—balanced
-            hydration, zero clutter, and formulas that work with your skin.
+            Clean, effective formulas designed to handle breakouts, irritation,
+            and everyday skin stress.
           </motion.p>
         </div>
 
-        {/* Right Portrait */}
-        <div className="relative min-h-[360px] sm:min-h-[460px] lg:min-h-[540px]">
+        {/* Right Panel: Smiling Male Skincare Portrait */}
+        <div className="relative min-h-[380px] sm:min-h-[440px] md:min-h-[520px] lg:min-h-[600px]">
           <Image
             src="/images/confidence/right-model.jpg"
-            alt="Smiling man enjoying healthy glowing skin"
+            alt="Smiling man applying DERMÉA skincare"
             fill
-            sizes="(max-width: 1024px) 100vw, 33vw"
+            sizes="(max-width: 768px) 100vw, 34vw"
             className="object-cover object-top"
           />
         </div>
-
-        {/* Overlapping Architectural Serif Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute top-10 left-6 z-20 max-w-md sm:top-14 sm:left-10 lg:top-16 lg:left-[18%]"
-        >
-          <h2 className="font-serif text-3xl font-normal uppercase leading-[1.04] tracking-wide text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-[2.65rem]">
-            CONFIDENCE STARTS
-            <br />
-            WITH SKIN
-          </h2>
-        </motion.div>
       </div>
     </section>
   );
