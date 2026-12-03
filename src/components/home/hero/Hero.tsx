@@ -39,9 +39,9 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           custom={0.05}
-          className="absolute top-[76px] left-4 z-30 sm:top-[84px] sm:left-8 lg:top-[104px] lg:left-10"
+          className="absolute top-[76px] left-4 z-30 sm:top-[84px] sm:left-8 lg:top-[150px] lg:left-10"
         >
-          <h1 className="font-gambarino text-[28px] font-normal leading-[1.02] tracking-[-0.015em] text-[#4b1a05] sm:text-[34px] md:text-[42px] lg:text-[52px] xl:text-[58px]">
+          <h1 className="font-gambarino text-[28px] font-normal leading-[1.02] tracking-[-0.015em] text-[#4b1a05] sm:text-[34px] md:text-[42px] lg:text-[52px] xl:text-[58px]  ">
             Refined
             <br />
             Skincare for
@@ -51,7 +51,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Upper-Right Circular CTA & Compact Description */}
-        <div className="absolute top-[76px] right-4 z-30 sm:top-[80px] sm:right-8 lg:top-[96px] lg:right-10">
+        <div className="absolute top-[76px] right-4 z-30 sm:top-[80px] sm:right-8 lg:top-[150px] lg:right-28 ">
           <HeroActionCircle />
         </div>
 

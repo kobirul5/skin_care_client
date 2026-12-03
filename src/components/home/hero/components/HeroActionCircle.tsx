@@ -14,7 +14,7 @@ export default function HeroActionCircle() {
     >
       <Link
         href="/coming-soon"
-        className="group inline-flex size-[70px] flex-col items-center justify-center rounded-full bg-[#5c1f06] text-white transition-transform duration-300 hover:scale-105 hover:bg-[#471604] sm:size-[76px] lg:size-[92px]"
+        className="group inline-flex size-[70px] flex-col items-center justify-center rounded-full bg-[#5c1f06] text-white transition-transform duration-300 hover:scale-105 hover:bg-[#471604] sm:size-[76px] lg:size-[120px]"
       >
         <ArrowUpRight className="mb-1 size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4" />
         <span className="text-[10px] font-medium tracking-wide sm:text-[11px]">
@@ -22,7 +22,7 @@ export default function HeroActionCircle() {
         </span>
       </Link>
 
-      <p className="mt-3 max-w-[132px] text-right font-sans text-[10px] leading-[1.38] text-[#4b1a05] sm:mt-4 sm:max-w-[168px] sm:text-left sm:text-[11px] lg:max-w-[196px] lg:text-[12px]">
+      <p className="mt-3 max-w-[132px] text-right font-sans text-[10px] leading-[1.38] text-[#4b1a05] sm:mt-4 sm:max-w-[168px] sm:text-left sm:text-[11px] lg:max-w-[256px] lg:text-[12px]">
         Thoughtfully formulated skincare made for real skin, effortless daily
         rituals, and lasting confidence.
       </p>
