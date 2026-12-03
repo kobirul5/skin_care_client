@@ -9,7 +9,6 @@ import {
 export function useProductShowcase() {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("All");
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
-  const [bagIds, setBagIds] = useState<string[]>([]);
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === "All") {
@@ -26,17 +25,11 @@ export function useProductShowcase() {
     );
   };
 
-  const addToBag = (id: string) => {
-    setBagIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-  };
-
   return {
     activeCategory,
     setActiveCategory,
     filteredProducts,
     wishlistIds,
     toggleWishlist,
-    bagIds,
-    addToBag,
   };
 }

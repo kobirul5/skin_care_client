@@ -56,7 +56,7 @@ export default function Craft() {
           </p>
 
           <Link
-            href="/#products"
+            href="/coming-soon"
             className="group mt-4 inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-4 text-xs font-medium text-[#4e1a04] transition-all duration-200 hover:bg-[#fdf1ea]"
           >
             <span>Shop now</span>

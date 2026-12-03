@@ -13,8 +13,6 @@ export default function Products() {
     filteredProducts,
     wishlistIds,
     toggleWishlist,
-    bagIds,
-    addToBag,
   } = useProductShowcase();
 
   return (
@@ -53,9 +51,7 @@ export default function Products() {
               product={product}
               index={index}
               isWishlisted={wishlistIds.includes(product.id)}
-              isInBag={bagIds.includes(product.id)}
               onToggleWishlist={toggleWishlist}
-              onAddToBag={addToBag}
             />
           ))}
         </div>

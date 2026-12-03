@@ -13,7 +13,7 @@ export default function HeroActionCircle() {
       className="flex flex-col items-end sm:items-start"
     >
       <Link
-        href="/#products"
+        href="/coming-soon"
         className="group inline-flex size-[70px] flex-col items-center justify-center rounded-full bg-[#5c1f06] text-white transition-transform duration-300 hover:scale-105 hover:bg-[#471604] sm:size-[76px] lg:size-[92px]"
       >
         <ArrowUpRight className="mb-1 size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4" />

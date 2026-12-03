@@ -4,10 +4,10 @@ const FOOTER_COLUMNS = [
   {
     heading: "Categories",
     links: [
-      { label: "Cleansers", href: "/#products" },
-      { label: "Serums", href: "/#products" },
-      { label: "Moisturizers", href: "/#products" },
-      { label: "Recovery Drops", href: "/#products" },
+      { label: "Cleansers", href: "/coming-soon" },
+      { label: "Serums", href: "/coming-soon" },
+      { label: "Moisturizers", href: "/coming-soon" },
+      { label: "Recovery Drops", href: "/coming-soon" },
     ],
   },
   {

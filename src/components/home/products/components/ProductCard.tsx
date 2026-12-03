@@ -1,26 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "motion/react";
-import { Check, Heart, Plus } from "lucide-react";
+import { Heart, Plus } from "lucide-react";
 import type { SkincareProduct } from "../data/featuredProducts";
 
 interface ProductCardProps {
   product: SkincareProduct;
   index: number;
   isWishlisted: boolean;
-  isInBag: boolean;
   onToggleWishlist: (id: string) => void;
-  onAddToBag: (id: string) => void;
 }
 
 export default function ProductCard({
   product,
   index,
   isWishlisted,
-  isInBag,
   onToggleWishlist,
-  onAddToBag,
 }: ProductCardProps) {
   return (
     <motion.article
@@ -63,7 +60,10 @@ export default function ProductCard({
         </div>
 
         {/* Product Image */}
-        <div className="relative mx-auto mt-3 aspect-[3/4] w-full overflow-hidden rounded-lg">
+        <Link
+          href="/coming-soon"
+          className="relative mx-auto mt-3 block aspect-[3/4] w-full overflow-hidden rounded-lg"
+        >
           <Image
             src={product.image}
             alt={product.name}
@@ -71,34 +71,23 @@ export default function ProductCard({
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 23vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
-        </div>
+        </Link>
 
-        {/* Quick Add Pill */}
-        <button
-          type="button"
-          onClick={() => onAddToBag(product.id)}
-          className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-[11px] font-medium tracking-wide transition-all duration-200 ${
-            isInBag
-              ? "bg-[#672306] text-[#fdf2ea]"
-              : "bg-white text-[#2b1810] opacity-95 shadow-xs hover:bg-[#672306] hover:text-[#fdf2ea]"
-          }`}
+        {/* Quick Add Pill -> Coming Soon */}
+        <Link
+          href="/coming-soon"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-white py-2 text-[11px] font-medium tracking-wide text-[#2b1810] opacity-95 shadow-xs transition-all duration-200 hover:bg-[#672306] hover:text-[#fdf2ea]"
         >
-          {isInBag ? (
-            <>
-              <Check className="size-3.5" />
-              <span>Added to Bag</span>
-            </>
-          ) : (
-            <>
-              <Plus className="size-3.5" />
-              <span>Add to Bag · {product.volume}</span>
-            </>
-          )}
-        </button>
+          <Plus className="size-3.5" />
+          <span>Add to Bag · {product.volume}</span>
+        </Link>
       </div>
 
       {/* Product Info Footer */}
-      <div className="mt-3.5 flex items-baseline justify-between gap-2 px-0.5">
+      <Link
+        href="/coming-soon"
+        className="mt-3.5 flex items-baseline justify-between gap-2 px-0.5"
+      >
         <div>
           <h3 className="text-sm font-medium text-[#2b1810] transition-colors group-hover:text-[#672306]">
             {product.name}
@@ -108,7 +97,7 @@ export default function ProductCard({
         <span className="shrink-0 text-sm font-semibold text-[#2b1810]">
           ${product.price.toFixed(2)}
         </span>
-      </div>
+      </Link>
     </motion.article>
   );
 }

@@ -27,7 +27,7 @@ export default function NavbarActions({
   return (
     <div className="flex items-center gap-3 sm:gap-5">
       <Link
-        href="/#products"
+        href="/coming-soon"
         aria-label="Browse products"
         className={`hidden items-center gap-1.5 text-xs font-medium tracking-wide transition-colors sm:inline-flex ${linkTone}`}
       >
@@ -43,7 +43,7 @@ export default function NavbarActions({
       </Link>
 
       <Link
-        href="/#products"
+        href="/coming-soon"
         className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all ${pillTone}`}
       >
         <ShoppingBag className="size-3.5" />
