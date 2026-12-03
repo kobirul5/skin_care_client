@@ -49,7 +49,7 @@ export default function About() {
                 initial={prefersReducedMotion ? false : "hidden"}
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.4 }}
-                custom={0.05 + index * 0.09}
+                custom={0.08 + index * 0.14}
                 className="block will-change-transform"
               >
                 {line}
@@ -96,7 +96,7 @@ export default function About() {
                   initial={prefersReducedMotion ? false : "hidden"}
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.4 }}
-                  custom={0.22 + index * 0.09}
+                  custom={0.38 + index * 0.14}
                   className="block will-change-transform"
                 >
                   {line}

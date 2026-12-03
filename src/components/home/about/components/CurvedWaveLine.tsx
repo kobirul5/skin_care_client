@@ -26,7 +26,7 @@ export default function CurvedWaveLine() {
         }
         whileInView={{ strokeDashoffset: 0, opacity: 1 }}
         viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 1.35, delay: 0.12, ease: LUXURY_EASE }}
+        transition={{ duration: 2.1, delay: 0.18, ease: LUXURY_EASE }}
       />
     </svg>
   );

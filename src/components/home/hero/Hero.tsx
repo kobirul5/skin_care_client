@@ -61,7 +61,7 @@ export default function Hero() {
                   variants={heroLineReveal}
                   initial={prefersReducedMotion ? false : "hidden"}
                   animate="visible"
-                  custom={0.06 + index * 0.08}
+                  custom={0.1 + index * 0.14}
                   className="block will-change-transform"
                 >
                   {line}

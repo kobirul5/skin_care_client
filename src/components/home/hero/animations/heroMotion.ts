@@ -1,6 +1,6 @@
 import type { Variants } from "motion/react";
 
-export const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const heroLineReveal: Variants = {
   hidden: { opacity: 0, y: "100%" },
@@ -8,7 +8,7 @@ export const heroLineReveal: Variants = {
     opacity: 1,
     y: "0%",
     transition: {
-      duration: 0.85,
+      duration: 1.25,
       delay,
       ease: LUXURY_EASE,
     },
@@ -21,8 +21,8 @@ export const heroWordmarkMaskReveal: Variants = {
     opacity: 1,
     y: "0%",
     transition: {
-      duration: 1.05,
-      delay: 0.14,
+      duration: 1.45,
+      delay: 0.22,
       ease: LUXURY_EASE,
     },
   },
@@ -35,8 +35,8 @@ export const heroPortraitReveal: Variants = {
     scale: 1,
     y: 0,
     transition: {
-      duration: 1.15,
-      delay: 0.24,
+      duration: 1.55,
+      delay: 0.34,
       ease: LUXURY_EASE,
     },
   },
@@ -49,8 +49,8 @@ export const heroActionCtaReveal: Variants = {
     scale: 1,
     y: 0,
     transition: {
-      duration: 0.75,
-      delay: 0.28,
+      duration: 1.15,
+      delay: 0.42,
       ease: LUXURY_EASE,
     },
   },
@@ -62,8 +62,8 @@ export const heroActionCopyReveal: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.7,
-      delay: 0.4,
+      duration: 1.1,
+      delay: 0.58,
       ease: LUXURY_EASE,
     },
   },
