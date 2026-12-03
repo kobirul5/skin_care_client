@@ -10,7 +10,7 @@ export default function Faq() {
 
   return (
     <section id="faq" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-4 sm:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
