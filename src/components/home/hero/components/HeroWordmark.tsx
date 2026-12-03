@@ -1,25 +1,39 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, type MotionValue } from "motion/react";
+import { heroWordmarkMaskReveal } from "../animations/heroMotion";
 
-export default function HeroWordmark() {
+interface HeroWordmarkProps {
+  parallaxY?: MotionValue<number>;
+  prefersReducedMotion?: boolean;
+}
+
+export default function HeroWordmark({
+  parallaxY,
+  prefersReducedMotion = false,
+}: HeroWordmarkProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      style={parallaxY ? { y: parallaxY } : undefined}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 select-none px-4 sm:px-8 lg:px-10"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 select-none overflow-hidden px-4 will-change-transform sm:px-8 lg:px-10"
     >
-      <Image
-        src="/images/hero/Derméa.png"
-        alt="DERMÉA"
-        width={1383}
-        height={364}
-        priority
-        className="mx-auto h-auto w-full object-contain"
-      />
+      <motion.div
+        variants={heroWordmarkMaskReveal}
+        initial={prefersReducedMotion ? false : "hidden"}
+        animate="visible"
+        className="will-change-transform"
+      >
+        <Image
+          src="/images/hero/Derméa.png"
+          alt="DERMÉA"
+          width={1383}
+          height={364}
+          priority
+          className="mx-auto h-auto w-full object-contain"
+        />
+      </motion.div>
     </motion.div>
   );
 }
