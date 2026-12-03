@@ -40,7 +40,7 @@ export default function Hero() {
               alt="Man applying DERMÉA skincare"
               fill
               priority
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 1180px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 1380px"
               className="object-contain object-bottom"
             />
           </motion.div>
