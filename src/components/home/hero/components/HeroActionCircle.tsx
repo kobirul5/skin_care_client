@@ -7,20 +7,22 @@ import { ArrowUpRight } from "lucide-react";
 export default function HeroActionCircle() {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.85 }}
+      initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-start gap-4 lg:items-start"
+      transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-end sm:items-start"
     >
       <Link
         href="/#products"
-        className="group relative inline-flex size-24 flex-col items-center justify-center rounded-full bg-[#672306] text-[#fdf2ea] shadow-[0_14px_34px_rgba(103,35,6,0.28)] transition-all duration-300 hover:scale-105 hover:bg-[#4e1a04] sm:size-28"
+        className="group inline-flex size-[70px] flex-col items-center justify-center rounded-full bg-[#5c1f06] text-white transition-transform duration-300 hover:scale-105 hover:bg-[#471604] sm:size-[76px] lg:size-[92px]"
       >
-        <ArrowUpRight className="mb-1 size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        <span className="text-[11px] font-medium tracking-wider">Shop Now</span>
+        <ArrowUpRight className="mb-1 size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4" />
+        <span className="text-[10px] font-medium tracking-wide sm:text-[11px]">
+          Shop Now
+        </span>
       </Link>
 
-      <p className="max-w-[230px] text-xs leading-relaxed text-[#4f220e]/85 sm:text-[13px]">
+      <p className="mt-3 max-w-[132px] text-right font-sans text-[10px] leading-[1.38] text-[#4b1a05] sm:mt-4 sm:max-w-[168px] sm:text-left sm:text-[11px] lg:max-w-[196px] lg:text-[12px]">
         Thoughtfully formulated skincare made for real skin, effortless daily
         rituals, and lasting confidence.
       </p>
